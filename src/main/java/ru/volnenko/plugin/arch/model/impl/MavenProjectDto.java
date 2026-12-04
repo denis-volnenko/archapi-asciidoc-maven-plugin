@@ -122,11 +122,12 @@ public class MavenProjectDto implements Comparable<MavenProjectDto>, ICoordinate
 
     @NonNull
     public String type() {
-        if (packaging == null || "pom".equals(packaging)) {
+        // Use archapi.type property if packaging is unspecified, "pom", or empty
+        if (packaging == null || "pom".equals(packaging) || packaging.isEmpty()) {
             if (properties == null) return "";
             final String value = properties.get("archapi.type");
             if (value == null) return "";
-            return properties.get("archapi.type");
+            return value;
         }
         return packaging;
     }
