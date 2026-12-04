@@ -29,7 +29,7 @@ public final class FileUtil {
         @NonNull final Model model = reader.read(new FileReader(file));
         model.getDependencies().sort(new Comparator<Dependency>() {
             @Override
-            public int compare(Dependency dependency, Dependency t1) {
+            public int compare(@NonNull final Dependency dependency, @NonNull final Dependency t1) {
                 return dependency.getType().compareTo(t1.getType());
             }
         });
@@ -42,8 +42,8 @@ public final class FileUtil {
 
     @SneakyThrows
     public static void formatXml(@NonNull final File file) {
-        final String content = new String(Files.readAllBytes(Paths.get(file.toURI())));
-        final String xml = (prettyPrintByDom4j(content, 4, false));
+        @NonNull final String content = new String(Files.readAllBytes(Paths.get(file.toURI())));
+        @NonNull final String xml = (prettyPrintByDom4j(content, 4, false));
         Files.write(Paths.get(file.toURI()), xml.getBytes(StandardCharsets.UTF_8));
     }
 
@@ -52,7 +52,7 @@ public final class FileUtil {
         return prettyPrintByDom4j(content, 4, false);
     }
 
-    public static String prettyPrintByDom4j(String xmlString, int indent, boolean skipDeclaration) {
+    public static String prettyPrintByDom4j(@NonNull final String xmlString, final int indent, final boolean skipDeclaration) {
         try {
             @NonNull final OutputFormat format = OutputFormat.createPrettyPrint();
             format.setIndentSize(indent);
@@ -60,13 +60,13 @@ public final class FileUtil {
             format.setSuppressDeclaration(skipDeclaration);
             format.setEncoding("UTF-8");
 
-            org.dom4j.Document document = DocumentHelper.parseText(xmlString);
+            @NonNull final org.dom4j.Document document = DocumentHelper.parseText(xmlString);
             final Element properties = document.getRootElement().element("properties");
             if (properties != null) {
                 @NonNull final List<Element> elements = properties.elements();
                 elements.sort(new Comparator<Element>() {
                     @Override
-                    public int compare(@NonNull Element t1, @NonNull Element t2) {
+                    public int compare(@NonNull final Element t1, @NonNull final Element t2) {
                         return t1.getName().compareTo(t2.getName());
                     }
                 });
@@ -76,8 +76,8 @@ public final class FileUtil {
                     properties.add(element);
                 }
             }
-            StringWriter sw = new StringWriter();
-            XMLWriter writer = new XMLWriter(sw, format);
+            @NonNull final StringWriter sw = new StringWriter();
+            @NonNull final XMLWriter writer = new XMLWriter(sw, format);
             writer.write(document);
             return sw.toString();
         } catch (Exception e) {
