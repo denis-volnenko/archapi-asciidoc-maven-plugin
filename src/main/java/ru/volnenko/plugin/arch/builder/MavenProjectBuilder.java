@@ -25,13 +25,13 @@ import java.util.*;
 public final class MavenProjectBuilder {
 
     @NonNull
-    private Settings settings;
+    private final Settings settings;
 
     @NonNull
-    private static Map<String, Class> MAP = new LinkedHashMap<>();
+    private static final Map<String, Class> MAP = new LinkedHashMap<>();
 
     @NonNull
-    private static Map<String, String> PLURALS = new LinkedHashMap<>();
+    private static final Map<String, String> PLURALS = new LinkedHashMap<>();
 
     static {
         registry(ArchApi.class, "archapi");
@@ -45,11 +45,11 @@ public final class MavenProjectBuilder {
         registry(Environment.class, "environments");
     }
 
-    public MavenProjectBuilder(@NonNull Settings settings) {
+    public MavenProjectBuilder(@NonNull final Settings settings) {
         this.settings = settings;
     }
 
-    private static <T extends MavenProjectDto> void registry(final Class<T> clazz, final String plural) {
+    private static <T extends MavenProjectDto> void registry(@NonNull final Class<T> clazz, @NonNull final String plural) {
         MAP.put(clazz.getSimpleName(), clazz);
         PLURALS.put(clazz.getSimpleName(), plural);
     }
@@ -64,7 +64,7 @@ public final class MavenProjectBuilder {
     }
 
     @NonNull
-    private Map<String, Object> component(@NonNull Model mavenProject) {
+    private Map<String, Object> component(@NonNull final Model mavenProject) {
         @NonNull final Map<String, Object> component = new LinkedHashMap<>();
         component.put("groupId", mavenProject.getGroupId());
         component.put("artifactId", mavenProject.getArtifactId());
@@ -92,7 +92,7 @@ public final class MavenProjectBuilder {
     @NonNull
     @SneakyThrows
     public <T extends MavenProjectDto> JsonNode getDependencyComponents(
-            List<Dependency> dependencies
+            @NonNull final List<Dependency> dependencies
     ) {
         List<String> files = new ArrayList<>();
         for (final Dependency dependency: dependencies) {
@@ -113,7 +113,7 @@ public final class MavenProjectBuilder {
 
     @NonNull
     @SneakyThrows
-    public String yaml(Model model) {
+    public String yaml(@NonNull final Model model) {
         @NonNull final Map<String, Object> result = new LinkedHashMap<>();
         @NonNull final String type = model.getPackaging();
         @NonNull final String plural = plural(type);
@@ -154,7 +154,7 @@ public final class MavenProjectBuilder {
 
     @NonNull
     @SneakyThrows
-    public List<JsonNode> all(List<String> files) {
+    public List<JsonNode> all(@NonNull final List<String> files) {
         @NonNull final List<JsonNode> result = new ArrayList<>();
         for (final String file : files) {
             if (file == null || file.isEmpty()) continue;
@@ -164,7 +164,7 @@ public final class MavenProjectBuilder {
     }
 
     @NonNull
-    public JsonNode jsonNode(List<String> files) {
+    public JsonNode jsonNode(@NonNull final List<String> files) {
         @NonNull final List<JsonNode> jsonNodes = all(files);
         @NonNull JsonNode mergedNodes = jsonNodes.get(0);
         for (int i = 1; i < jsonNodes.size(); i++) {

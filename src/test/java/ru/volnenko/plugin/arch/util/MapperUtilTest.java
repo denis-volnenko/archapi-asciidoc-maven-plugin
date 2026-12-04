@@ -13,8 +13,7 @@ import java.util.Map;
  */
 public final class MapperUtilTest {
 
-    /**
-     * A minimal POJO with no properties. Serializing this should not fail because
+    /*** A minimal POJO with no properties. Serializing this should not fail because
      * {@link MapperUtil} configures {@code FAIL_ON_EMPTY_BEANS} to {@code false}.
      */
     private static final class Empty {
