@@ -12,13 +12,13 @@ import java.util.List;
 public final class GeneratorVocabulary extends AbstractGenerator {
 
     @NonNull
-    public static GeneratorVocabulary create() {
+    public static final GeneratorVocabulary create() {
         return new GeneratorVocabulary();
     }
 
     @NonNull
     @Override
-    public String generate() {
+    public final String generate() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("== Термины и определения").append("\n").append("\n");
 
@@ -46,21 +46,21 @@ public final class GeneratorVocabulary extends AbstractGenerator {
 
     @NonNull
     @Override
-    public GeneratorVocabulary root(@NonNull final Root root) {
+    public final GeneratorVocabulary root(@NonNull final Root root) {
         super.root(root);
         return this;
     }
 
     @NonNull
     @Override
-    public GeneratorVocabulary enabled(boolean enabled) {
+    public final GeneratorVocabulary enabled(boolean enabled) {
         super.enabled(enabled);
         return this;
     }
 
     @NonNull
     @Override
-    public GeneratorVocabulary filename(@NonNull String filename) {
+    public final GeneratorVocabulary filename(@NonNull String filename) {
         super.filename(filename);
         return this;
     }
