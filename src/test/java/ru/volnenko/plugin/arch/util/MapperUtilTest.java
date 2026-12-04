@@ -17,31 +17,31 @@ public final class MapperUtilTest {
      * A minimal POJO with no properties. Serializing this should not fail because
      * {@link MapperUtil} configures {@code FAIL_ON_EMPTY_BEANS} to {@code false}.
      */
-    private static class Empty {
+    private static final class Empty {
         // no fields
     }
 
     @Test
-    public void testJsonMapperSingleton() {
+    public final void testJsonMapperSingleton() {
         Assert.assertSame(MapperUtil.json(), MapperUtil.json());
         Assert.assertTrue(MapperUtil.json() instanceof ObjectMapper);
     }
 
     @Test
-    public void testYamlMapperSingleton() {
+    public final void testYamlMapperSingleton() {
         Assert.assertSame(MapperUtil.yaml(), MapperUtil.yaml());
         Assert.assertTrue(MapperUtil.yaml() instanceof ObjectMapper);
     }
 
     @Test
-    public void testJsonSerializationOfEmptyPojo() throws Exception {
+    public final void testJsonSerializationOfEmptyPojo() throws Exception {
         Empty empty = new Empty();
         String json = MapperUtil.json().writeValueAsString(empty);
         Assert.assertEquals("{}", json);
     }
 
     @Test
-    public void testYamlSerializationOfEmptyPojo() throws Exception {
+    public final void testYamlSerializationOfEmptyPojo() throws Exception {
         Empty empty = new Empty();
         String yaml = MapperUtil.yaml().writeValueAsString(empty);
         // YAMLMapper serializes an empty bean as "{}" as well.
@@ -49,7 +49,7 @@ public final class MapperUtilTest {
     }
 
     @Test
-    public void testJsonAndYamlRoundTrip() throws Exception {
+    public final void testJsonAndYamlRoundTrip() throws Exception {
         Map<String, Object> map = new HashMap<>();
         map.put("a", 1);
         map.put("b", "two");
