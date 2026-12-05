@@ -51,7 +51,7 @@ public final class UserObject  {
     @NonNull
     @Override
     public String toString() {
-        final StringBuilder stringBuilder = new StringBuilder();
+        @NonNull final StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("<userObject ");
         MapUtil.apply(stringBuilder, "id", id);
         MapUtil.apply(stringBuilder, "label", label);

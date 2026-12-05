@@ -1,4 +1,4 @@
-package ru.volnenko.plugin.arch.model;
+package ru.volnenko.plugin.arch.model.impl;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class PomDto {
+public final class PomDto {
 
     private String groupId;
 
