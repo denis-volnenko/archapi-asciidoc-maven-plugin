@@ -25,6 +25,13 @@ This is a Maven plugin for generating documentation from AsciiDoc sources. It's 
 - Maven 3.0 or higher
 - Git for version control
 
+## Code conventions
+
+- Add final for method params, local variables and fields if it is possible.
+- Add @NonNull annotations from LomBook to local variables and fields if it is possible.
+- Add a Javadoc comment describing the test class.
+
+
 ## Building the Plugin
 
 To build the plugin, run:
