@@ -1,4 +1,4 @@
-package ru.volnenko.plugin.arch.model;
+package ru.volnenko.plugin.arch.model.maven;
 
 public interface IModel {
 
