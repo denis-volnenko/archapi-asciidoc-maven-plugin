@@ -7,7 +7,7 @@ import lombok.NonNull;
 import lombok.Setter;
 import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.System;
-import ru.volnenko.plugin.arch.model.data.bean.Vocabulary;
+import ru.volnenko.plugin.arch.model.database.bean.Vocabulary;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

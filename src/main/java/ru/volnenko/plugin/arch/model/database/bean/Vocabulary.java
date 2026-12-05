@@ -1,10 +1,10 @@
-package ru.volnenko.plugin.arch.model.data.bean;
+package ru.volnenko.plugin.arch.model.database.bean;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ru.volnenko.plugin.arch.model.data.IVocabulary;
+import ru.volnenko.plugin.arch.model.database.IVocabulary;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
 @Getter

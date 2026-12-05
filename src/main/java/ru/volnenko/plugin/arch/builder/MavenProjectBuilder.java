@@ -12,7 +12,7 @@ import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.Queue;
 import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.bean.ArchApi;
-import ru.volnenko.plugin.arch.model.data.bean.Vocabulary;
+import ru.volnenko.plugin.arch.model.database.bean.Vocabulary;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.util.MapperUtil;

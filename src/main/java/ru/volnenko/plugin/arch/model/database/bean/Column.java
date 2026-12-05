@@ -1,6 +1,6 @@
-package ru.volnenko.plugin.arch.model.data.bean;
+package ru.volnenko.plugin.arch.model.database.bean;
 
-import ru.volnenko.plugin.arch.model.data.IColumn;
+import ru.volnenko.plugin.arch.model.database.IColumn;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
 public final class Column extends MavenProjectDto implements IColumn {

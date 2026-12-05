@@ -1,4 +1,4 @@
-package ru.volnenko.plugin.arch.model.data;
+package ru.volnenko.plugin.arch.model.database;
 
 import ru.volnenko.plugin.arch.model.maven.IModel;
 

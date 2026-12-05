@@ -8,7 +8,7 @@ import lombok.Setter;
 import ru.volnenko.plugin.arch.model.IRoot;
 import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.System;
-import ru.volnenko.plugin.arch.model.data.bean.Vocabulary;
+import ru.volnenko.plugin.arch.model.database.bean.Vocabulary;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenExclusionDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
