@@ -6,6 +6,9 @@ import org.junit.Test;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Tests for {@link MapUtil}.
+ */
 public final class MapUtilTest {
 
     @Test
