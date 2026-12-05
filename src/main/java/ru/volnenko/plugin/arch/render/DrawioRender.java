@@ -1,7 +1,8 @@
 package ru.volnenko.plugin.arch.render;
 
 import lombok.NonNull;
-import ru.volnenko.plugin.arch.model.impl.*;
+import ru.volnenko.plugin.arch.model.base.bean.*;
+import ru.volnenko.plugin.arch.model.base.bean.System;
 
 public class DrawioRender {
 
@@ -92,7 +93,7 @@ public class DrawioRender {
     }
 
     @NonNull
-    private static String system(@NonNull final ru.volnenko.plugin.arch.model.impl.System system) {
+    private static String system(@NonNull final System system) {
         if (system.physicalViewEnabled() != null && !system.physicalViewEnabled()) return "";
         return "<object placeholders=\"1\" " +
                 "c4Name=\"" + system.getName() + "\" " +

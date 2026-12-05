@@ -1,6 +1,5 @@
 package ru.volnenko.plugin.arch.generator;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import lombok.NonNull;
 import lombok.SneakyThrows;
@@ -8,8 +7,14 @@ import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.SourceFileReader;
 import org.codehaus.plexus.util.FileUtils;
-import ru.volnenko.plugin.arch.model.ICoordinate;
-import ru.volnenko.plugin.arch.model.impl.*;
+import ru.volnenko.plugin.arch.model.bean.Components;
+import ru.volnenko.plugin.arch.model.bean.Root;
+import ru.volnenko.plugin.arch.model.maven.ICoordinate;
+import ru.volnenko.plugin.arch.model.base.bean.Environment;
+import ru.volnenko.plugin.arch.model.base.bean.User;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenCoordinateDto;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.mx.SvgFile;
 import ru.volnenko.plugin.arch.util.StringUtil;
 
@@ -18,7 +23,6 @@ import java.io.InputStream;
 import java.lang.System;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;

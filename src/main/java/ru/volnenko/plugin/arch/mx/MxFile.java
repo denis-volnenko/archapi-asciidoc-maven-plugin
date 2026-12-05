@@ -6,8 +6,7 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
-import ru.volnenko.plugin.arch.model.impl.MavenProjectDto;
-import ru.volnenko.plugin.arch.util.FileUtil;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.util.MapUtil;
 
 import java.io.File;

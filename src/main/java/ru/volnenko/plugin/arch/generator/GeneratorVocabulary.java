@@ -1,8 +1,8 @@
 package ru.volnenko.plugin.arch.generator;
 
 import lombok.NonNull;
-import ru.volnenko.plugin.arch.model.impl.Root;
-import ru.volnenko.plugin.arch.model.impl.Vocabulary;
+import ru.volnenko.plugin.arch.model.bean.Root;
+import ru.volnenko.plugin.arch.model.data.bean.Vocabulary;
 import ru.volnenko.plugin.arch.util.StringUtil;
 
 import java.util.ArrayList;

@@ -2,6 +2,8 @@ package ru.volnenko.plugin.arch.model.impl;
 
 import org.junit.Assert;
 import org.junit.Test;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
 public final class MavenProjectDtoTest {
 

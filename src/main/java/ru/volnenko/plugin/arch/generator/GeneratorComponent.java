@@ -1,8 +1,9 @@
 package ru.volnenko.plugin.arch.generator;
 
 import lombok.NonNull;
-import ru.volnenko.plugin.arch.model.impl.*;
-import ru.volnenko.plugin.arch.model.impl.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.bean.Components;
+import ru.volnenko.plugin.arch.model.bean.Root;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.util.StringUtil;
 
 import java.util.ArrayList;

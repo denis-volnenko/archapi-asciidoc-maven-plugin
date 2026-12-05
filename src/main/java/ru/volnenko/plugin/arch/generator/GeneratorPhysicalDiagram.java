@@ -5,9 +5,9 @@ import lombok.NonNull;
 import lombok.SneakyThrows;
 import org.codehaus.plexus.util.FileUtils;
 import ru.volnenko.plugin.arch.builder.MxFileNew;
-import ru.volnenko.plugin.arch.model.impl.*;
+import ru.volnenko.plugin.arch.model.base.bean.*;
+import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.mx.*;
-import ru.volnenko.plugin.arch.mxfile.*;
 import ru.volnenko.plugin.arch.util.FileUtil;
 
 import javax.xml.bind.JAXBException;
@@ -54,16 +54,16 @@ public final class GeneratorPhysicalDiagram extends AbstractGenerator {
             for (final Service item : root().services()) {
                 mxFile.merge(item, path);
             }
-            for (final ru.volnenko.plugin.arch.model.impl.Database item : root().databases()) {
+            for (final Database item : root().databases()) {
                 mxFile.merge(item, path);
             }
-            for (final ru.volnenko.plugin.arch.model.impl.Balancer item : root().balancers()) {
+            for (final Balancer item : root().balancers()) {
                 mxFile.merge(item, path);
             }
-            for (final ru.volnenko.plugin.arch.model.impl.System item: root().systems()) {
+            for (final System item: root().systems()) {
                 mxFile.merge(item, path);
             }
-            for (final ru.volnenko.plugin.arch.model.impl.Queue item: root().queues()) {
+            for (final Queue item: root().queues()) {
                 mxFile.merge(item, path);
             }
             for (final Environment environment: root().environments()) {

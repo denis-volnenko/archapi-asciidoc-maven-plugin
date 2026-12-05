@@ -1,7 +1,7 @@
 package ru.volnenko.plugin.arch.generator;
 
 import lombok.NonNull;
-import ru.volnenko.plugin.arch.model.impl.Root;
+import ru.volnenko.plugin.arch.model.bean.Root;
 
 public final class GeneratorArchdoc extends AbstractGenerator {
 

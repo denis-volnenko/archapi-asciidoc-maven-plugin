@@ -2,20 +2,19 @@ package ru.volnenko.plugin.arch.builder;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 import com.github.hemantsonu20.json.JsonMerge;
 import lombok.NonNull;
 import lombok.SneakyThrows;
-import org.apache.maven.artifact.DefaultArtifact;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.model.Model;
-import org.apache.maven.project.MavenProject;
 import org.apache.maven.settings.Settings;
-import ru.volnenko.plugin.arch.model.impl.*;
-import ru.volnenko.plugin.arch.model.impl.Queue;
-import ru.volnenko.plugin.arch.model.impl.System;
-import ru.volnenko.plugin.arch.model.impl.MavenDependencyDto;
-import ru.volnenko.plugin.arch.model.impl.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.base.bean.*;
+import ru.volnenko.plugin.arch.model.base.bean.Queue;
+import ru.volnenko.plugin.arch.model.base.bean.System;
+import ru.volnenko.plugin.arch.model.bean.ArchApi;
+import ru.volnenko.plugin.arch.model.data.bean.Vocabulary;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.util.MapperUtil;
 import ru.volnenko.plugin.arch.util.StringUtil;
 

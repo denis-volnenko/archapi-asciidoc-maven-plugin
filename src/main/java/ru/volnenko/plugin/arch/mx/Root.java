@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import lombok.*;
 import org.codehaus.plexus.util.Base64;
-import ru.volnenko.plugin.arch.model.impl.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;

@@ -1,11 +1,12 @@
 package ru.volnenko.plugin.arch.generator;
 
 import lombok.NonNull;
-import ru.volnenko.plugin.arch.model.ICoordinate;
-import ru.volnenko.plugin.arch.model.impl.Environment;
-import ru.volnenko.plugin.arch.model.impl.Service;
-import ru.volnenko.plugin.arch.model.impl.User;
-import ru.volnenko.plugin.arch.model.impl.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.maven.ICoordinate;
+import ru.volnenko.plugin.arch.model.base.bean.System;
+import ru.volnenko.plugin.arch.model.base.bean.Environment;
+import ru.volnenko.plugin.arch.model.base.bean.Service;
+import ru.volnenko.plugin.arch.model.base.bean.User;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -33,7 +34,7 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
             renderComponent("Container", stringBuilder, item);
         }
 
-        for (@NonNull final ru.volnenko.plugin.arch.model.impl.System item: root().systems()) {
+        for (@NonNull final System item: root().systems()) {
             renderComponent("System", stringBuilder, item);
         }
 

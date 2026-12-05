@@ -12,7 +12,7 @@ import org.apache.maven.project.MavenProject;
 import org.apache.maven.settings.Settings;
 import ru.volnenko.plugin.arch.builder.MavenProjectBuilder;
 import ru.volnenko.plugin.arch.generator.*;
-import ru.volnenko.plugin.arch.model.impl.Root;
+import ru.volnenko.plugin.arch.model.bean.Root;
 import ru.volnenko.plugin.arch.util.MapperUtil;
 
 import java.io.File;

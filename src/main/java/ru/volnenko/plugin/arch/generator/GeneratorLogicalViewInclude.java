@@ -2,17 +2,13 @@ package ru.volnenko.plugin.arch.generator;
 
 import lombok.NonNull;
 import lombok.SneakyThrows;
-import net.sourceforge.plantuml.FileFormat;
-import net.sourceforge.plantuml.FileFormatOption;
-import net.sourceforge.plantuml.SourceFileReader;
-import org.codehaus.plexus.util.FileUtils;
-import ru.volnenko.plugin.arch.model.ICoordinate;
-import ru.volnenko.plugin.arch.model.impl.*;
-import ru.volnenko.plugin.arch.util.FileUtil;
+import ru.volnenko.plugin.arch.model.bean.ArchApi;
+import ru.volnenko.plugin.arch.model.maven.ICoordinate;
+import ru.volnenko.plugin.arch.model.base.bean.*;
+import ru.volnenko.plugin.arch.model.base.bean.Queue;
+import ru.volnenko.plugin.arch.model.base.bean.System;
+import ru.volnenko.plugin.arch.model.maven.bean.*;
 
-import java.io.File;
-import java.lang.System;
-import java.nio.file.Files;
 import java.util.*;
 
 public final class GeneratorLogicalViewInclude extends AbstractGenerator {
@@ -60,22 +56,22 @@ public final class GeneratorLogicalViewInclude extends AbstractGenerator {
             dependencies(dependencies, exclusions, item);
         }
 
-        for (final ru.volnenko.plugin.arch.model.impl.System item: root().systems()) {
+        for (final System item: root().systems()) {
             renderComponent("System", stringBuilder, item, variables);
             dependencies(dependencies, exclusions, item);
         }
 
-        for (final ru.volnenko.plugin.arch.model.impl.Database item: root().databases()) {
+        for (final Database item: root().databases()) {
             renderComponent("ContainerDb", stringBuilder, item, variables);
             dependencies(dependencies, exclusions, item);
         }
 
-        for (final ru.volnenko.plugin.arch.model.impl.Queue item: root().queues()) {
+        for (final Queue item: root().queues()) {
             renderComponent("ContainerQueue", stringBuilder, item, variables);
             dependencies(dependencies, exclusions, item);
         }
 
-        for (final ru.volnenko.plugin.arch.model.impl.Balancer item: root().balancers()) {
+        for (final Balancer item: root().balancers()) {
             renderComponent("Container", stringBuilder, item, variables);
             dependencies(dependencies, exclusions, item);
         }
