@@ -11,7 +11,7 @@ public final class MapUtil {
         if (value != null) stringBuilder.append(field).append("=").append("\"").append(StringEscapeUtils.escapeXml11(value)).append("\" ");
     }
 
-    public static final void apply(StringBuilder stringBuilder, Map<String, String> properties) {
+    public static final void apply(final StringBuilder stringBuilder, final Map<String, String> properties) {
         if (properties != null) {
             for (final Map.Entry<String, String> entry: properties.entrySet()) {
                 final String key = entry.getKey();
