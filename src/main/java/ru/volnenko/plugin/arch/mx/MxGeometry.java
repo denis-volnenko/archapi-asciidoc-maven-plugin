@@ -76,7 +76,7 @@ public final class MxGeometry {
     }
 
     @JsonAnySetter
-    public void properties(String key, String value) {
+    public void properties(@NonNull final String key, final String value) {
         this.properties.put(key, value);
     }
 

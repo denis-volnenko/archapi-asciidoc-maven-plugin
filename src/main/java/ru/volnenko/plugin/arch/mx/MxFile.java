@@ -58,7 +58,7 @@ public final class MxFile {
     }
 
     @NonNull
-    public MxCell merge(@NonNull MavenProjectDto dto, @NonNull final File path) {
+    public MxCell merge(@NonNull final MavenProjectDto dto, @NonNull final File path) {
         return root().mergeMxCell(dto, path);
     }
 

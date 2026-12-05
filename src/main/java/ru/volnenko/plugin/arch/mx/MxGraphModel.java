@@ -79,7 +79,7 @@ public final class MxGraphModel {
     private Map<String, String> properties = new LinkedHashMap<>();
 
     @JsonAnySetter
-    public void properties(String key, String value) {
+    public void properties(@NonNull final String key, final String value) {
         this.properties.put(key, value);
     }
 

@@ -39,8 +39,8 @@ public final class Root {
     private XmlMapper objectMapper = new XmlMapper();
 
     @SneakyThrows
-    public MxCell mergeMxCell(@NonNull final MavenProjectDto dto, @NonNull File path) {
-        System.out.println("MERGE: "+dto);
+    public MxCell mergeMxCell(@NonNull final MavenProjectDto dto, @NonNull final File path) {
+        System.out.println("MERGE: " + dto);
         MxCell mxCell = findMxCell(dto);
         if (mxCell == null) {
             mxCell = create(dto);
@@ -63,8 +63,8 @@ public final class Root {
     }
 
     @SneakyThrows
-    private static String encodeFileToBase64Binary(String fileName) {
-        byte[] encoded = Base64.encodeBase64(Files.readAllBytes(Paths.get(fileName)));
+    private static String encodeFileToBase64Binary(@NonNull final String fileName) {
+        @NonNull final byte[] encoded = Base64.encodeBase64(Files.readAllBytes(Paths.get(fileName)));
         return new String(encoded, StandardCharsets.US_ASCII);
     }
 
@@ -133,7 +133,7 @@ public final class Root {
     }
 
     @JsonSetter(value =  "mxCell")
-    public void setMxCellXml(MxCell mxCell) {
+    public void setMxCellXml(final MxCell mxCell) {
         if (this.mxCells == null) {
             this.mxCells = new ArrayList<>();
         }
@@ -141,7 +141,7 @@ public final class Root {
     }
 
     @JsonSetter(value =  "object")
-    public void setObjectXml(CustomObject object) {
+    public void setObjectXml(final CustomObject object) {
         if (this.objects == null) {
             this.objects = new ArrayList<>();
         }
@@ -149,7 +149,7 @@ public final class Root {
     }
 
     @JsonSetter(value =  "userObject")
-    public void setUserObjectXml(UserObject object) {
+    public void setUserObjectXml(final UserObject object) {
         if (this.userObjects == null) {
             this.userObjects = new ArrayList<>();
         }
@@ -157,7 +157,7 @@ public final class Root {
     }
 
     @NonNull
-    public Root mxCell(MxCell mxCell) {
+    public Root mxCell(@NonNull final MxCell mxCell) {
         mxCells.add(mxCell);
         return this;
     }

@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import lombok.Getter;
-Aimport lombok.NonNull;
+import lombok.NonNull;
 import lombok.Setter;
 import ru.volnenko.plugin.arch.util.MapUtil;
 
@@ -44,7 +44,7 @@ public final class UserObject  {
     private Map<String, String> properties = new LinkedHashMap<>();
 
     @JsonAnySetter
-    public void properties(String key, String value) {
+    public void properties(@NonNull final String key, final String value) {
         this.properties.put(key, value);
     }
 
