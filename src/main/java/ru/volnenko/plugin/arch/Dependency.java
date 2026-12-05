@@ -34,7 +34,10 @@ import java.util.function.Predicate;
 public final class Dependency extends AbstractGenerator {
 
     @NonNull
-    private final String[] component = {"ArchApi", "Balancer", "Database", "Environment", "System", "Queue", "Service", "User", "Vocabulary" };
+    private final String[] component = {
+            "ArchApi", "Balancer", "Database", "Environment", "System", "Queue", "Service", "User",
+            "Vocabulary", "Column", "Table", "Type"
+    };
 
     @NonNull
     private final List<String> components = new ArrayList<>();
