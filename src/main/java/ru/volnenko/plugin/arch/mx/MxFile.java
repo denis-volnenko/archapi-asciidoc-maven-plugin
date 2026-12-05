@@ -20,7 +20,7 @@ import java.util.Map;
 @Setter
 @JsonRootName("mxfile")
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class MxFile {
+public final class MxFile {
 
     @JacksonXmlProperty(isAttribute = true, localName = "host")
     private String host;
@@ -76,6 +76,7 @@ public class MxFile {
         return this;
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

@@ -16,7 +16,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Diagram {
+public final class Diagram {
 
     @JacksonXmlProperty(isAttribute = true, localName = "id")
     private String id;
@@ -35,6 +35,7 @@ public class Diagram {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

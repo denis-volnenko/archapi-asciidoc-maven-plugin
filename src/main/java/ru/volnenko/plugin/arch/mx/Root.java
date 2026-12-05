@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 @Setter
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Root {
+public final class Root {
 
     @JsonIgnore
     private List<MxCell> mxCells = new ArrayList<>();
@@ -120,6 +120,7 @@ public class Root {
         });
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

@@ -15,7 +15,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class MxRectangle {
+public final class MxRectangle {
 
     @JacksonXmlProperty(isAttribute = true, localName = "x")
     private String x;
@@ -40,6 +40,7 @@ public class MxRectangle {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

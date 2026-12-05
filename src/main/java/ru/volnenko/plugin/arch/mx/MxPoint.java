@@ -15,7 +15,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class MxPoint {
+public final class MxPoint {
 
     @JacksonXmlProperty(isAttribute = true, localName = "x")
     protected String x;
@@ -31,6 +31,7 @@ public class MxPoint {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

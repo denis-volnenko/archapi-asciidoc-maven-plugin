@@ -16,7 +16,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class MxGraphModel {
+public final class MxGraphModel {
 
     @JacksonXmlProperty(isAttribute = true, localName = "dx")
     private String dx;
@@ -83,6 +83,7 @@ public class MxGraphModel {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

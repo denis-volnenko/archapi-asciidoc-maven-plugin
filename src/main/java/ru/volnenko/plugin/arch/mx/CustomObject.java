@@ -17,7 +17,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class CustomObject {
+public final class CustomObject {
 
     @JacksonXmlProperty(isAttribute = true, localName = "id")
     private String id;
@@ -48,6 +48,7 @@ public class CustomObject {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

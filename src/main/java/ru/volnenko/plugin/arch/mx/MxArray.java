@@ -19,7 +19,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class MxArray {
+public final class MxArray {
 
     @JacksonXmlProperty(isAttribute = true, localName = "as")
     private String as;
@@ -36,13 +36,14 @@ public class MxArray {
     }
 
     @JsonSetter(value =  "mxPoint")
-    public void setMxPointXml(MxPoint object) {
+    public void setMxPointXml(final MxPoint object) {
         if (this.mxPoint == null) {
             this.mxPoint = new ArrayList<>();
         }
         this.mxPoint.add(object);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

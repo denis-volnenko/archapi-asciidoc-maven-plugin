@@ -14,7 +14,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class MxCell {
+public final class MxCell {
 
     @JacksonXmlProperty(isAttribute = true, localName = "groupId")
     private String groupId;
@@ -75,6 +75,7 @@ public class MxCell {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();

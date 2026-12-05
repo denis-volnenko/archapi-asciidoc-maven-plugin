@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import lombok.Getter;
+Aimport lombok.NonNull;
 import lombok.Setter;
 import ru.volnenko.plugin.arch.util.MapUtil;
 
@@ -16,7 +17,7 @@ import java.util.Map;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class UserObject  {
+public final class UserObject  {
 
     @JacksonXmlProperty(isAttribute = true, localName = "id")
     private String id;
@@ -47,6 +48,7 @@ public class UserObject  {
         this.properties.put(key, value);
     }
 
+    @NonNull
     @Override
     public String toString() {
         final StringBuilder stringBuilder = new StringBuilder();

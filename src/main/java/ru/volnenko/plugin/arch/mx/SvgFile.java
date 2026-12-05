@@ -7,11 +7,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class SvgFile {
+public final class SvgFile {
 
     private String height;
 
     private String width;
-
 
 }
