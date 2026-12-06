@@ -30,19 +30,47 @@ public final class GeneratorAgentsMd extends AbstractGenerator {
         final MavenProjectDto first = root.components().first();
         if (first == null) return "";
         @NonNull final StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append("# ").append(StringUtil.format(first.name())).append("\n")
-                .append("\n")
+        stringBuilder.append("# ").append(StringUtil.format(first.name())).append("\n").append("\n");
+
+        stringBuilder
                 .append("## Project info").append("\n").append("\n")
                 .append("- **name**: ").append(StringUtil.format(first.name())).append("\n")
                 .append("- **description**: ").append(StringUtil.format(first.description())).append("\n")
-                .append("- **url**: ").append(StringUtil.format(first.url())).append("\n").append("\n")
+                .append("- **url**: ").append(StringUtil.format(first.url())).append("\n").append("\n");
 
+        stringBuilder
                 .append("## Project coordinates").append("\n").append("\n")
                 .append("- **groupId**: `").append(first.groupId()).append("`\n")
                 .append("- **artifactId**: `").append(first.artifactId()).append("`\n")
-                .append("- **version**: `").append(first.version()).append("`\n").append("\n")
+                .append("- **version**: `").append(first.version()).append("`\n")
+                .append("- **packaging**: `").append(first.packaging()).append("`\n").append("\n");
+
+        stringBuilder
+                .append("## Technology stack").append("\n").append("\n")
+                .append("- **Java 8**").append("\n")
+                .append("- **Maven 3**").append("\n")
+                .append("- **ArchApi**").append("\n")
+                .append("- **AsciiDoc**").append("\n")
+                .append("- **MarkDown**").append("\n")
+                .append("- **PlantUML**").append("\n").append("\n");
+        stringBuilder
+                .append("## Maven dependency").append("\n").append("\n")
+                .append("````").append("\n")
+                .append("<dependency>").append("\n")
+                .append("    <groupId>").append(first.groupId()).append("</groupId>").append("\n")
+                .append("    <artifactId>").append(first.artifactId()).append("</artifactId>").append("\n")
+                .append("    <version>").append(first.version()).append("</version>").append("\n")
+                .append("    <type>").append(first.packaging()).append("</type>").append("\n")
+                .append("    <scope>compile</scope>").append("\n")
+                .append("</dependency>").append("\n")
+                .append("````").append("\n").append("\n")
 
                 .append("## Maven commands").append("\n").append("\n")
+
+                .append("### build maven project").append("\n").append("\n")
+                .append("````").append("\n")
+                .append("mvn clean install").append("\n")
+                .append("````").append("\n").append("\n")
 
                 .append("### reformat maven project").append("\n").append("\n")
                 .append("````").append("\n")
