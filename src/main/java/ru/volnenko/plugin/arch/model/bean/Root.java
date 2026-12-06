@@ -34,9 +34,21 @@ public final class Root implements IRoot {
     private Components components = new Components();
 
     @NonNull
+    public String url() {
+        if (url == null) return "";
+        return url;
+    }
+
+    @NonNull
     public String name() {
         if (name == null) return "";
         return name;
+    }
+
+    @NonNull
+    public String description() {
+        if (description == null) return "";
+        return description;
     }
 
     @NonNull

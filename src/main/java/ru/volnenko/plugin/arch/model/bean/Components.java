@@ -6,11 +6,13 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.Setter;
 import ru.volnenko.plugin.arch.model.base.bean.*;
+import ru.volnenko.plugin.arch.model.base.bean.Queue;
 import ru.volnenko.plugin.arch.model.base.bean.System;
-import ru.volnenko.plugin.arch.model.database.bean.Vocabulary;
+import ru.volnenko.plugin.arch.model.database.bean.*;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Stream;
 
 @Getter
 @Setter
@@ -28,6 +30,14 @@ public final class Components {
 
     private Map<String, Service> services = new LinkedHashMap<>();
 
+    private Map<String, Server> servers = new LinkedHashMap<>();
+
+    private Map<String, Type> types = new LinkedHashMap<>();
+
+    private Map<String, Table> tables = new LinkedHashMap<>();
+
+    private Map<String, Column> columns = new LinkedHashMap<>();
+
     private Map<String, ru.volnenko.plugin.arch.model.base.bean.System> systems = new LinkedHashMap<>();
 
     private Map<String, Queue> queues = new LinkedHashMap<>();
@@ -35,6 +45,30 @@ public final class Components {
     private Map<String, Vocabulary> vocabularies = new LinkedHashMap<>();
 
     private Map<String, User> users = new LinkedHashMap<>();
+
+    Collection<? extends MavenProjectDto> collection(Map<String, ? extends  MavenProjectDto> collection) {
+        return collection == null
+                ? Collections.emptySet()
+                : collection.values();
+    }
+
+    public MavenProjectDto first() {
+        Set<MavenProjectDto> values = new LinkedHashSet<>();
+        values.addAll(collection(archapi));
+        values.addAll(collection(environments));
+        values.addAll(collection(balancers));
+        values.addAll(collection(databases));
+        values.addAll(collection(services));
+        values.addAll(collection(servers));
+        values.addAll(collection(types));
+        values.addAll(collection(tables));
+        values.addAll(collection(columns));
+        values.addAll(collection(systems));
+        values.addAll(collection(queues));
+        values.addAll(collection(vocabularies));
+        values.addAll(collection(users));
+        return values.stream().findFirst().orElse(null);
+    }
 
     @NonNull
     public Map<String, ArchApi> archapi() {

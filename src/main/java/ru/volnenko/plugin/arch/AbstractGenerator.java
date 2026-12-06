@@ -52,6 +52,11 @@ public abstract class AbstractGenerator  extends AbstractMojo {
 
     @Getter
     @Setter
+    @Parameter(property = "agentsMdEnabled")
+    protected boolean agentsMdEnabled = true;
+
+    @Getter
+    @Setter
     @Parameter(property = "contextViewEnabled")
     protected boolean contextViewEnabled = true;
 
@@ -87,6 +92,9 @@ public abstract class AbstractGenerator  extends AbstractMojo {
 
     @NonNull
     protected final String libraryDiagramFilename = "src/main/asciidoc/images/base-library.puml";
+
+    @NonNull
+    protected final String agentsDocumentFilename = "./AGENTS.md";
 
     @Getter
     @Setter
@@ -141,6 +149,12 @@ public abstract class AbstractGenerator  extends AbstractMojo {
         @NonNull final MavenProjectBuilder mavenProjectBuilder = new MavenProjectBuilder(settings);
         @NonNull final String yaml = mavenProjectBuilder.yaml(model());
         @NonNull final Root root = MapperUtil.yaml().readValue(yaml, Root.class);
+
+        GeneratorAgentsMd.create()
+                .root(root)
+                .enabled(agentsMdEnabled)
+                .filename(agentsDocumentFilename)
+                .execute();
 
         GeneratorVocabulary.create()
                 .root(root)
@@ -212,6 +226,8 @@ public abstract class AbstractGenerator  extends AbstractMojo {
                 .enabled(archdocEnabled)
                 .filename(archdocFilename)
                 .execute();
+
+
     }
 
 }
