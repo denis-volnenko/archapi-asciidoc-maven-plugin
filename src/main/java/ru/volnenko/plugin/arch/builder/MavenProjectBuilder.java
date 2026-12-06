@@ -12,10 +12,7 @@ import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.Queue;
 import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.bean.ArchApi;
-import ru.volnenko.plugin.arch.model.database.bean.Column;
-import ru.volnenko.plugin.arch.model.database.bean.Table;
-import ru.volnenko.plugin.arch.model.database.bean.Type;
-import ru.volnenko.plugin.arch.model.database.bean.Vocabulary;
+import ru.volnenko.plugin.arch.model.database.bean.*;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.util.MapperUtil;
@@ -48,6 +45,7 @@ public final class MavenProjectBuilder {
         registry(Column.class, "columns");
         registry(Table.class, "tables");
         registry(Type.class, "types");
+        registry(Server.class, "servers");
     }
 
     public MavenProjectBuilder(@NonNull final Settings settings) {
