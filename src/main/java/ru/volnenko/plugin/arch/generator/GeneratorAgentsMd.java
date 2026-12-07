@@ -34,8 +34,8 @@ public final class GeneratorAgentsMd extends AbstractGenerator {
 
         stringBuilder
                 .append("## Project info").append("\n").append("\n")
-                .append("- **name**: ").append(StringUtil.format(first.name())).append("\n")
-                .append("- **description**: ").append(StringUtil.format(first.description())).append("\n")
+                .append("- **name**: ").append(StringUtil.format(first.name().replace("\n", ""))).append("\n")
+                .append("- **description**: ").append(StringUtil.format(first.description().replace("\n", ""))).append("\n")
                 .append("- **url**: ").append(StringUtil.format(first.url())).append("\n").append("\n");
 
         stringBuilder
