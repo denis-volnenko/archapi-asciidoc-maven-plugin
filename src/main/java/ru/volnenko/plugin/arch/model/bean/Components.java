@@ -10,6 +10,10 @@ import ru.volnenko.plugin.arch.model.base.bean.Queue;
 import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.database.bean.*;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.stack.Framework;
+import ru.volnenko.plugin.arch.model.stack.Language;
+import ru.volnenko.plugin.arch.model.stack.Library;
+import ru.volnenko.plugin.arch.model.stack.Tool;
 
 import java.util.*;
 import java.util.stream.Stream;
@@ -46,6 +50,14 @@ public final class Components {
 
     private Map<String, User> users = new LinkedHashMap<>();
 
+    private Map<String, Library> libraries = new LinkedHashMap<>();
+
+    private Map<String, Framework> frameworks = new LinkedHashMap<>();
+
+    private Map<String, Tool> tools = new LinkedHashMap<>();
+
+    private Map<String, Language> languages = new LinkedHashMap<>();
+
     Collection<? extends MavenProjectDto> collection(Map<String, ? extends  MavenProjectDto> collection) {
         return collection == null
                 ? Collections.emptySet()
@@ -67,6 +79,10 @@ public final class Components {
         values.addAll(collection(queues));
         values.addAll(collection(vocabularies));
         values.addAll(collection(users));
+        values.addAll(collection(libraries));
+        values.addAll(collection(frameworks));
+        values.addAll(collection(tools));
+        values.addAll(collection(languages));
         return values.stream().findFirst().orElse(null);
     }
 
