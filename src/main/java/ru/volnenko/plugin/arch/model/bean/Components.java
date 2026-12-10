@@ -58,6 +58,8 @@ public final class Components {
 
     private Map<String, Language> languages = new LinkedHashMap<>();
 
+    private Map<String, Tag> tags = new LinkedHashMap<>();
+
     Collection<? extends MavenProjectDto> collection(Map<String, ? extends  MavenProjectDto> collection) {
         return collection == null
                 ? Collections.emptySet()
@@ -83,6 +85,7 @@ public final class Components {
         values.addAll(collection(frameworks));
         values.addAll(collection(tools));
         values.addAll(collection(languages));
+        values.addAll(collection(tags));
         return values.stream().findFirst().orElse(null);
     }
 

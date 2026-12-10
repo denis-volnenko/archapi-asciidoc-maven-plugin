@@ -12,6 +12,7 @@ import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.Queue;
 import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.bean.ArchApi;
+import ru.volnenko.plugin.arch.model.bean.Tag;
 import ru.volnenko.plugin.arch.model.database.bean.*;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
@@ -54,6 +55,7 @@ public final class MavenProjectBuilder {
         registry(Language.class, "languages");
         registry(Framework.class, "frameworks");
         registry(Library.class, "libraries");
+        registry(Tag.class, "tags");
     }
 
     public MavenProjectBuilder(@NonNull final Settings settings) {
