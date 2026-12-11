@@ -33,6 +33,12 @@ public final class FileUtil {
                 return dependency.getType().compareTo(t1.getType());
             }
         });
+        model.getModules().sort(new Comparator<String>() {
+            @Override
+            public int compare(@NonNull final String o1, @NonNull final String o2) {
+                return o1.compareTo(o2);
+            }
+        });
         @NonNull final MavenXpp3Writer writer = new MavenXpp3Writer();
         try (FileWriter fileWriter = new FileWriter(file)) {
             writer.write(fileWriter, model);
