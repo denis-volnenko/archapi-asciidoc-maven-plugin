@@ -36,7 +36,7 @@ public final class Dependency extends AbstractGenerator {
     @NonNull
     private final String[] component = {
             "ArchApi", "Balancer", "Database", "Environment", "System", "Queue", "Service", "User",
-            "Vocabulary", "Column", "Table", "Type", "Tool", "Language", "Framework", "Library"
+            "Vocabulary", "Column", "Table", "Type", "Tool", "Language", "Framework", "Library", "Server"
     };
 
     @NonNull

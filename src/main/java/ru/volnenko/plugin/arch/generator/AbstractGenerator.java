@@ -12,9 +12,7 @@ import ru.volnenko.plugin.arch.model.base.bean.Root;
 import ru.volnenko.plugin.arch.model.maven.ICoordinate;
 import ru.volnenko.plugin.arch.model.base.bean.Environment;
 import ru.volnenko.plugin.arch.model.base.bean.User;
-import ru.volnenko.plugin.arch.model.maven.bean.MavenCoordinateDto;
-import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
-import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.maven.bean.*;
 import ru.volnenko.plugin.arch.mx.SvgFile;
 import ru.volnenko.plugin.arch.util.StringUtil;
 
@@ -24,9 +22,7 @@ import java.lang.System;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public abstract class AbstractGenerator {
 
@@ -238,6 +234,23 @@ public abstract class AbstractGenerator {
             String svgXml = new String(Files.readAllBytes(Paths.get(svgFilename)), StandardCharsets.UTF_8);
             svgXml = svgXml.replace(viewPortOld, viewPortNew);
             Files.write(Paths.get(svgFilename), svgXml.getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    protected void dependencies(
+            @NonNull final Map<ICoordinate, Set<ICoordinate>> dependencies,
+            @NonNull final Set<MavenExclusion> exclusions,
+            @NonNull final MavenProjectDto mavenProjectDto
+    ) {
+        @NonNull final MavenCoordinateDto key = new MavenCoordinateDto(mavenProjectDto);
+        if (!dependencies.containsKey(key)) dependencies.put(key, new LinkedHashSet<>());
+        @NonNull final Set<ICoordinate> set = dependencies.get(key);
+        for (@NonNull final MavenDependencyDto mavenDependencyDto: mavenProjectDto.dependencies()) {
+            set.add(new MavenCoordinateDto(mavenDependencyDto));
+            dependencies.put(key, set);
+        }
+        for (@NonNull final MavenExclusionDto mavenExclusionDto: root().exclusions(mavenProjectDto)) {
+            exclusions.add(new MavenExclusion(mavenProjectDto, mavenExclusionDto));
         }
     }
 

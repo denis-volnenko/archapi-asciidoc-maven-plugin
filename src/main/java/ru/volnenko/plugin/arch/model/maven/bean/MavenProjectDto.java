@@ -156,6 +156,50 @@ public class MavenProjectDto implements Comparable<MavenProjectDto>, ICoordinate
         return properties.get("archapi.protocol");
     }
 
+    public String contextViewReferenceType(@NonNull final String source, @NonNull final String target) {
+        if (source.isEmpty() || target.isEmpty()) return null;
+        @NonNull final StringBuilder sb = new StringBuilder();
+        sb.append("archapi.context.view.reference.");
+        sb.append(source).append(".");
+        sb.append(target).append(".");
+        sb.append("type");
+        @NonNull final String key = sb.toString();
+        return properties.get(key);
+    }
+
+    public String contextViewReferenceName(@NonNull final String source, @NonNull final String target) {
+        if (source.isEmpty() || target.isEmpty()) return null;
+        @NonNull final StringBuilder sb = new StringBuilder();
+        sb.append("archapi.context.view.reference.");
+        sb.append(source).append(".");
+        sb.append(target).append(".");
+        sb.append("name");
+        @NonNull final String key = sb.toString();
+        return properties.get(key);
+    }
+
+    public String contextViewReferenceDistance(@NonNull final String source, @NonNull final String target) {
+        if (source.isEmpty() || target.isEmpty()) return null;
+        @NonNull final StringBuilder sb = new StringBuilder();
+        sb.append("archapi.context.view.reference.");
+        sb.append(source).append(".");
+        sb.append(target).append(".");
+        sb.append("distance");
+        @NonNull final String key = sb.toString();
+        return properties.get(key);
+    }
+
+    public String logicalViewReferenceName(@NonNull final String source, @NonNull final String target) {
+        if (source.isEmpty() || target.isEmpty()) return null;
+        @NonNull final StringBuilder sb = new StringBuilder();
+        sb.append("archapi.logical.view.reference.");
+        sb.append(source).append(".");
+        sb.append(target).append(".");
+        sb.append("name");
+        @NonNull final String key = sb.toString();
+        return properties.get(key);
+    }
+
     public String logicalViewReferenceType(@NonNull final String source, @NonNull final String target) {
         if (source.isEmpty() || target.isEmpty()) return null;
         @NonNull final StringBuilder sb = new StringBuilder();

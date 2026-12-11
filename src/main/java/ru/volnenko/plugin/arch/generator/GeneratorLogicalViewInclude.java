@@ -21,23 +21,6 @@ public final class GeneratorLogicalViewInclude extends AbstractGenerator {
         return new GeneratorLogicalViewInclude();
     }
 
-    private void dependencies(
-            @NonNull final Map<ICoordinate, Set<ICoordinate>> dependencies,
-            @NonNull final Set<MavenExclusion> exclusions,
-            @NonNull final MavenProjectDto mavenProjectDto
-    ) {
-        @NonNull final MavenCoordinateDto key = new MavenCoordinateDto(mavenProjectDto);
-        if (!dependencies.containsKey(key)) dependencies.put(key, new LinkedHashSet<>());
-        @NonNull final Set<ICoordinate> set = dependencies.get(key);
-        for (@NonNull final MavenDependencyDto mavenDependencyDto: mavenProjectDto.dependencies()) {
-            set.add(new MavenCoordinateDto(mavenDependencyDto));
-            dependencies.put(key, set);
-        }
-        for (@NonNull final MavenExclusionDto mavenExclusionDto: root().exclusions(mavenProjectDto)) {
-            exclusions.add(new MavenExclusion(mavenProjectDto, mavenExclusionDto));
-        }
-    }
-
     @NonNull
     @Override
     public String generate() {
@@ -90,7 +73,7 @@ public final class GeneratorLogicalViewInclude extends AbstractGenerator {
             @NonNull final Set<MavenExclusion> exclusions,
             @NonNull final Map<ICoordinate, MavenProjectDto> variables
     ) {
-        @NonNull ArchApi archApi = root().components().getArchApi();
+        @NonNull final ArchApi archApi = root().components().getArchApi();
         @NonNull final Set<Map.Entry<ICoordinate, Set<ICoordinate>>> set = dependencies.entrySet();
         for (@NonNull final Map.Entry<ICoordinate, Set<ICoordinate>> entry : set) {
             @NonNull final ICoordinate source = entry.getKey();
@@ -123,19 +106,23 @@ public final class GeneratorLogicalViewInclude extends AbstractGenerator {
                 if ("DOWN".equals(referenceType)) type = "Rel_D";
                 if ("LEFT".equals(referenceType)) type = "Rel_L";
                 if ("RIGHT".equals(referenceType)) type = "Rel_R";
-
                 stringBuilder
                         .append(type).append("(")
                         .append(sourceRefUrl).append(", ")
                         .append(targetRefUrl).append(", ")
                         .append("\"").append(protocol).append("\"")
                         .append(")").append("\n");
+
+                final String referenceDistance = archApi.logicalViewReferenceDistance(sourceRefUrl, targetRefUrl);
+                if (referenceDistance == null || referenceDistance.isEmpty()) continue;
+                stringBuilder.append("Lay_Distance(")
+                        .append(sourceRefUrl).append(", ")
+                        .append(targetRefUrl).append(", ")
+                        .append(referenceDistance)
+                        .append(")");
             }
         }
     }
-
-
-
 
     @SneakyThrows
     private void renderComponent(
