@@ -11,10 +11,16 @@ import org.apache.maven.settings.Settings;
 import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.Queue;
 import ru.volnenko.plugin.arch.model.base.bean.System;
+import ru.volnenko.plugin.arch.model.bean.ArchApi;
+import ru.volnenko.plugin.arch.model.bean.Tag;
 import ru.volnenko.plugin.arch.model.base.bean.ArchApi;
 import ru.volnenko.plugin.arch.model.database.bean.*;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
+import ru.volnenko.plugin.arch.model.stack.Framework;
+import ru.volnenko.plugin.arch.model.stack.Language;
+import ru.volnenko.plugin.arch.model.stack.Library;
+import ru.volnenko.plugin.arch.model.stack.Tool;
 import ru.volnenko.plugin.arch.util.MapperUtil;
 import ru.volnenko.plugin.arch.util.StringUtil;
 
@@ -46,6 +52,11 @@ public final class MavenProjectBuilder {
         registry(Table.class, "tables");
         registry(Type.class, "types");
         registry(Server.class, "servers");
+        registry(Tool.class, "tools");
+        registry(Language.class, "languages");
+        registry(Framework.class, "frameworks");
+        registry(Library.class, "libraries");
+        registry(Tag.class, "tags");
     }
 
     public MavenProjectBuilder(@NonNull final Settings settings) {

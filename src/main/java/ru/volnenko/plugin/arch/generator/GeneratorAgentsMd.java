@@ -4,6 +4,7 @@ import lombok.NonNull;
 import ru.volnenko.plugin.arch.model.base.bean.Root;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 import ru.volnenko.plugin.arch.util.StringUtil;
+import static ru.volnenko.plugin.arch.util.StringUtil.prepare;
 
 /**
  * Generates the AGENTS.md file based on the {@link Root} model.
@@ -33,8 +34,8 @@ public final class GeneratorAgentsMd extends AbstractGenerator {
 
         stringBuilder
                 .append("## Project info").append("\n").append("\n")
-                .append("- **name**: ").append(StringUtil.format(first.name())).append("\n")
-                .append("- **description**: ").append(StringUtil.format(first.description())).append("\n")
+                .append("- **name**: ").append(StringUtil.format(prepare(first.name()))).append("\n")
+                .append("- **description**: ").append(StringUtil.format(prepare(first.description()))).append("\n")
                 .append("- **url**: ").append(StringUtil.format(first.url())).append("\n").append("\n");
 
         stringBuilder
