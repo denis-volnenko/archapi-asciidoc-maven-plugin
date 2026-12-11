@@ -1,18 +1,14 @@
-package ru.volnenko.plugin.arch.model.bean;
+package ru.volnenko.plugin.arch.model.base.bean;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.Setter;
-import ru.volnenko.plugin.arch.model.base.bean.*;
-import ru.volnenko.plugin.arch.model.base.bean.Queue;
-import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.database.bean.*;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
 import java.util.*;
-import java.util.stream.Stream;
 
 @Getter
 @Setter

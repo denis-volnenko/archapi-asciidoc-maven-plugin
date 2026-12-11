@@ -1,4 +1,4 @@
-package ru.volnenko.plugin.arch.model.bean;
+package ru.volnenko.plugin.arch.model.base.bean;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
@@ -6,8 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.Setter;
 import ru.volnenko.plugin.arch.model.IRoot;
-import ru.volnenko.plugin.arch.model.base.bean.*;
-import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.database.bean.Vocabulary;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenDependencyDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenExclusionDto;

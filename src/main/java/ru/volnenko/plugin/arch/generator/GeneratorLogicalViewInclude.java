@@ -2,7 +2,7 @@ package ru.volnenko.plugin.arch.generator;
 
 import lombok.NonNull;
 import lombok.SneakyThrows;
-import ru.volnenko.plugin.arch.model.bean.ArchApi;
+import ru.volnenko.plugin.arch.model.base.bean.ArchApi;
 import ru.volnenko.plugin.arch.model.maven.ICoordinate;
 import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.Queue;

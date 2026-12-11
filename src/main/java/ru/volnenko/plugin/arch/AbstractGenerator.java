@@ -12,13 +12,11 @@ import org.apache.maven.project.MavenProject;
 import org.apache.maven.settings.Settings;
 import ru.volnenko.plugin.arch.builder.MavenProjectBuilder;
 import ru.volnenko.plugin.arch.generator.*;
-import ru.volnenko.plugin.arch.model.bean.Root;
-import ru.volnenko.plugin.arch.util.FileUtil;
+import ru.volnenko.plugin.arch.model.base.bean.Root;
 import ru.volnenko.plugin.arch.util.MapperUtil;
 
 import java.io.File;
 import java.io.FileReader;
-import java.nio.file.Path;
 
 public abstract class AbstractGenerator  extends AbstractMojo {
 
