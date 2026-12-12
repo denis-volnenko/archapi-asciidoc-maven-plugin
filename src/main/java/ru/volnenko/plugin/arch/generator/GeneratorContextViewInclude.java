@@ -63,8 +63,8 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
                 final MavenProjectDto targetRef = variables.get(target);
                 if (sourceRef == null) continue;
 
-                final Boolean componentViewEnabled = sourceRef.componentViewEnabled();
-                if (componentViewEnabled != null && !componentViewEnabled) continue;
+                final Boolean contextViewEnabled = sourceRef.contextViewEnabled();
+                if (contextViewEnabled != null && !contextViewEnabled) continue;
 
                 if (targetRef == null) continue;
                 if (exclusions.contains(new MavenExclusion(sourceRef, targetRef))) continue;
