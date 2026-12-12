@@ -36,7 +36,7 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
             renderComponent("System", stringBuilder, item, variables);
         }
 
-        renderDependencies(stringBuilder, exclusions, variables);
+        renderDependencies(stringBuilder);
         @NonNull final String result = stringBuilder.toString();
         if (result.isEmpty()) stringBuilder.append("\n\n");
         return result;
