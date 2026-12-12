@@ -119,7 +119,7 @@ public final class GeneratorLogicalViewInclude extends AbstractGenerator {
                         .append(sourceRefUrl).append(", ")
                         .append(targetRefUrl).append(", ")
                         .append(referenceDistance)
-                        .append(")");
+                        .append(")").append("\n");
             }
         }
     }

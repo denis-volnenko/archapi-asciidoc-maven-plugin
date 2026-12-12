@@ -77,7 +77,7 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
                         .append(sourceRefUrl).append(", ")
                         .append(targetRefUrl).append(", ")
                         .append(referenceDistance)
-                        .append(")");
+                        .append(")").append("\n");
             }
         }
     }
