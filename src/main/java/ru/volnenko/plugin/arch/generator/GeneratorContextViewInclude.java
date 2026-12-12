@@ -4,6 +4,7 @@ import lombok.NonNull;
 import ru.volnenko.plugin.arch.model.base.bean.*;
 import ru.volnenko.plugin.arch.model.base.bean.System;
 import ru.volnenko.plugin.arch.model.maven.ICoordinate;
+import ru.volnenko.plugin.arch.model.maven.bean.MavenCoordinateDto;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenExclusion;
 import ru.volnenko.plugin.arch.model.maven.bean.MavenProjectDto;
 
@@ -30,12 +31,12 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
         }
 
         for (@NonNull final Service item :  root().services()) {
-            renderComponent("Container", stringBuilder, item);
+            renderComponent("Container", stringBuilder, item, variables);
             dependencies(dependencies, exclusions, item);
         }
 
         for (@NonNull final System item: root().systems()) {
-            renderComponent("System", stringBuilder, item);
+            renderComponent("System", stringBuilder, item, variables);
             dependencies(dependencies, exclusions, item);
         }
 
@@ -101,7 +102,8 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
     private void renderComponent(
             @NonNull final String component,
             @NonNull final StringBuilder stringBuilder,
-            @NonNull final MavenProjectDto mavenProjectDto
+            @NonNull final MavenProjectDto mavenProjectDto,
+            @NonNull final Map<ICoordinate, MavenProjectDto> variables
     ) {
         final Boolean contextViewEnabled = mavenProjectDto.contextViewEnabled();
         if (contextViewEnabled != null && !contextViewEnabled) return;
@@ -122,6 +124,7 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
         stringBuilder.append(renderComponent(componentName, url, description, "", name, tags));
         endBoundary(stringBuilder, environments);
         stringBuilder.append("\n");
+        variables.put(new MavenCoordinateDto(mavenProjectDto), mavenProjectDto);
     }
 
 }
