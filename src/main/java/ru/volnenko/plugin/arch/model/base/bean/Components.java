@@ -62,7 +62,8 @@ public final class Components {
                 : collection.values();
     }
 
-    public MavenProjectDto first() {
+    @NonNull
+    public Set<MavenProjectDto> all() {
         Set<MavenProjectDto> values = new LinkedHashSet<>();
         values.addAll(collection(archapi));
         values.addAll(collection(environments));
@@ -82,7 +83,11 @@ public final class Components {
         values.addAll(collection(tools));
         values.addAll(collection(languages));
         values.addAll(collection(tags));
-        return values.stream().findFirst().orElse(null);
+        return all();
+    }
+
+    public MavenProjectDto first() {
+        return all().stream().findFirst().orElse(null);
     }
 
     @NonNull

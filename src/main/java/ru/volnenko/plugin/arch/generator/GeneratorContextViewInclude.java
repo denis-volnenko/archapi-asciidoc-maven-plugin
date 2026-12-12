@@ -22,43 +22,36 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
     public String generate() {
         @NonNull final StringBuilder stringBuilder = new StringBuilder();
         @NonNull final Map<ICoordinate, MavenProjectDto> variables = new LinkedHashMap<>();
-        @NonNull final Map<ICoordinate, Set<ICoordinate>> dependencies = new LinkedHashMap<>();
         @NonNull final Set<MavenExclusion> exclusions = new LinkedHashSet<>();
 
         for (@NonNull final User item : root().users()) {
             renderUser(stringBuilder, item, variables, item.contextViewEnabled(), null);
-            dependencies(dependencies, exclusions, item);
         }
 
         for (@NonNull final Service item :  root().services()) {
             renderComponent("Container", stringBuilder, item, variables);
-            dependencies(dependencies, exclusions, item);
         }
 
         for (@NonNull final System item: root().systems()) {
             renderComponent("System", stringBuilder, item, variables);
-            dependencies(dependencies, exclusions, item);
         }
 
-        renderDependencies(stringBuilder, dependencies, exclusions, variables);
-
+        renderDependencies(stringBuilder, exclusions, variables);
         @NonNull final String result = stringBuilder.toString();
         if (result.isEmpty()) stringBuilder.append("\n\n");
-
         return result;
     }
 
     private void renderDependencies(
             @NonNull final StringBuilder stringBuilder,
-            @NonNull final Map<ICoordinate, Set<ICoordinate>> dependencies,
             @NonNull final Set<MavenExclusion> exclusions,
             @NonNull final Map<ICoordinate, MavenProjectDto> variables
     ) {
         @NonNull final ArchApi archApi = root().components().getArchApi();
-        @NonNull final Set<Map.Entry<ICoordinate, Set<ICoordinate>>> set = dependencies.entrySet();
-        for (@NonNull final Map.Entry<ICoordinate, Set<ICoordinate>> entry : set) {
-            @NonNull final ICoordinate source = entry.getKey();
-            for (@NonNull final ICoordinate target: entry.getValue()) {
+        @NonNull final Set<MavenProjectDto> set = root().components().all();
+
+        for (@NonNull final MavenProjectDto source : set) {
+            for (@NonNull final MavenProjectDto target : set) {
                 final MavenProjectDto sourceRef = variables.get(source);
                 final MavenProjectDto targetRef = variables.get(target);
                 if (sourceRef == null) continue;
