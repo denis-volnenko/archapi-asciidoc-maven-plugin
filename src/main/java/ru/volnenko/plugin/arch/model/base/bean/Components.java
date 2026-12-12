@@ -83,7 +83,7 @@ public final class Components {
         values.addAll(collection(tools));
         values.addAll(collection(languages));
         values.addAll(collection(tags));
-        return all();
+        return values;
     }
 
     public MavenProjectDto first() {
