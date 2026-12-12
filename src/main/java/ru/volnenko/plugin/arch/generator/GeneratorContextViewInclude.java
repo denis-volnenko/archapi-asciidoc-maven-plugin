@@ -43,27 +43,17 @@ public final class GeneratorContextViewInclude extends AbstractGenerator {
     }
 
     private void renderDependencies(
-            @NonNull final StringBuilder stringBuilder,
-            @NonNull final Set<MavenExclusion> exclusions,
-            @NonNull final Map<ICoordinate, MavenProjectDto> variables
+            @NonNull final StringBuilder stringBuilder
     ) {
         @NonNull final ArchApi archApi = root().components().getArchApi();
         @NonNull final Set<MavenProjectDto> set = root().components().all();
 
         for (@NonNull final MavenProjectDto source : set) {
             for (@NonNull final MavenProjectDto target : set) {
-                final MavenProjectDto sourceRef = variables.get(source);
-                final MavenProjectDto targetRef = variables.get(target);
-                if (sourceRef == null) continue;
-
-                final Boolean contextViewEnabled = sourceRef.contextViewEnabled();
+                final Boolean contextViewEnabled = source.contextViewEnabled();
                 if (contextViewEnabled != null && !contextViewEnabled) continue;
-
-                if (targetRef == null) continue;
-                if (exclusions.contains(new MavenExclusion(sourceRef, targetRef))) continue;
-
-                @NonNull final String sourceRefUrl = sourceRef.url();
-                @NonNull final String targetRefUrl = targetRef.url();
+                @NonNull final String sourceRefUrl = source.url();
+                @NonNull final String targetRefUrl = target.url();
 
                 final String referenceName = archApi.contextViewReferenceName(sourceRefUrl, targetRefUrl);
                 if (referenceName == null || referenceName.isEmpty()) continue;
