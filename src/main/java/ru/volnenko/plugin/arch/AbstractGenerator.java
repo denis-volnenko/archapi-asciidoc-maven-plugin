@@ -234,6 +234,16 @@ public abstract class AbstractGenerator  extends AbstractMojo {
                 .execute();
     }
 
+    private void generatorAgentsMd(@NonNull final Root root) {
+        final String pathName = project.getFile().getParent();
+        System.out.println(pathName + "/" + agentsDocumentFilename);
+        GeneratorAgentsMd.create()
+                .root(root)
+                .enabled(agentsMdEnabled)
+                .filename(pathName + "/" + agentsDocumentFilename)
+                .execute();
+    }
+
     @SneakyThrows
     public void generate() {
         if ("pom".equals(project.getPackaging())) return;
@@ -243,15 +253,7 @@ public abstract class AbstractGenerator  extends AbstractMojo {
         @NonNull final Root root = MapperUtil.yaml().readValue(yaml, Root.class);
 
         boolean hasDependencies = model.getDependencies() != null && !model.getDependencies().isEmpty();
-
-        final String pathName = project.getFile().getParent();
-        System.out.println(pathName + "/" + agentsDocumentFilename);
-
-        GeneratorAgentsMd.create()
-                .root(root)
-                .enabled(agentsMdEnabled)
-                .filename(pathName + "/" + agentsDocumentFilename)
-                .execute();
+        generatorAgentsMd(root);
 
         if (!"ArchApi".equals(model.getPackaging())) return;
         generatorArchdoc(root);
