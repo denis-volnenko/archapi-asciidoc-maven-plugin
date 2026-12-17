@@ -141,6 +141,99 @@ public abstract class AbstractGenerator  extends AbstractMojo {
         return model;
     }
 
+    private void generatorVocabulary(@NonNull final Root root) {
+        GeneratorVocabulary.create()
+                .root(root)
+                .enabled(vocabularyEnabled)
+                .filename(vocabularyDocumentFilename)
+                .execute();
+    }
+
+    private void generatorComponent(@NonNull final Root root) {
+        GeneratorComponent.create()
+                .root(root)
+                .enabled(componentsEnabled)
+                .headerComponentEnabled(headerComponentEnabled)
+                .filename(componentsDocumentFilename)
+                .execute();
+    }
+
+    private void generatorArchdoc(@NonNull final Root root) {
+        GeneratorArchdoc.create()
+                .root(root)
+                .contextViewEnabled(contextViewEnabled)
+                .logicalViewEnabled(logicViewEnabled)
+                .componentsEnabled(contextViewEnabled)
+                .vocabularyEnabled(vocabularyEnabled)
+                .enabled(archdocEnabled)
+                .filename(archdocFilename)
+                .execute();
+    }
+
+    private void generatorLibraryDiagram(@NonNull final Root root) {
+        GeneratorLibraryDiagram.create()
+                .root(root)
+                .enabled(contextViewDiagramEnabled || logicalViewDiagramEnabled)
+                .filename(libraryDiagramFilename)
+                .execute();
+    }
+
+    private void generatorContextViewInclude(@NonNull final Root root) {
+        GeneratorContextViewInclude.create()
+                .root(root)
+                .enabled(contextViewDiagramEnabled)
+                .filename(contextViewIncludeFilename)
+                .execute();
+    }
+
+    private void generatorContextViewDiagram(@NonNull final Root root) {
+        GeneratorContextViewDiagram.create()
+                .root(root)
+                .enabled(contextViewDiagramEnabled)
+                .filename(contextViewDiagramFilename)
+                .execute();
+    }
+
+    private void generatorContextViewCompile(@NonNull final Root root) {
+        GeneratorContextViewCompile.create()
+                .enabled(logicalViewDiagramEnabled)
+                .source(contextViewDiagramFilename)
+                .target(contextViewCompileFilename)
+                .execute();
+    }
+
+    private void generatorLogicalViewInclude(@NonNull final Root root) {
+        GeneratorLogicalViewInclude.create()
+                .root(root)
+                .enabled(logicalViewDiagramEnabled)
+                .filename(logicalViewIncludeFilename)
+                .execute();
+    }
+
+    private void generatorLogicalViewDiagram(@NonNull final Root root) {
+        GeneratorLogicalViewDiagram.create()
+                .root(root)
+                .enabled(logicalViewDiagramEnabled)
+                .filename(logicalViewDiagramFilename)
+                .execute();
+    }
+
+    private void generatorLogicalViewCompile(@NonNull final Root root) {
+        GeneratorLogicalViewCompile.create()
+                .enabled(logicalViewDiagramEnabled)
+                .source(logicalViewDiagramFilename)
+                .target(logicalViewCompileFilename)
+                .execute();
+    }
+
+    private void generatorPhysicalDiagram(@NonNull final Root root) {
+        GeneratorPhysicalDiagram.create()
+                .root(root)
+                .enabled(physicalViewDiagramEnabled)
+                .filename(physicalViewDiagramFilename)
+                .execute();
+    }
+
     @SneakyThrows
     public void generate() {
         if ("pom".equals(project.getPackaging())) return;
@@ -148,6 +241,8 @@ public abstract class AbstractGenerator  extends AbstractMojo {
         @NonNull final MavenProjectBuilder mavenProjectBuilder = new MavenProjectBuilder(settings);
         @NonNull final String yaml = mavenProjectBuilder.yaml(model());
         @NonNull final Root root = MapperUtil.yaml().readValue(yaml, Root.class);
+
+        boolean hasDependencies = model.getDependencies() != null && !model.getDependencies().isEmpty();
 
         final String pathName = project.getFile().getParent();
         System.out.println(pathName + "/" + agentsDocumentFilename);
@@ -159,79 +254,19 @@ public abstract class AbstractGenerator  extends AbstractMojo {
                 .execute();
 
         if (!"ArchApi".equals(model.getPackaging())) return;
+        generatorArchdoc(root);
 
-        GeneratorVocabulary.create()
-                .root(root)
-                .enabled(vocabularyEnabled)
-                .filename(vocabularyDocumentFilename)
-                .execute();
-
-        GeneratorComponent.create()
-                .root(root)
-                .enabled(componentsEnabled)
-                .headerComponentEnabled(headerComponentEnabled)
-                .filename(componentsDocumentFilename)
-                .execute();
-
-        GeneratorLibraryDiagram.create()
-                .root(root)
-                .enabled(contextViewDiagramEnabled || logicalViewDiagramEnabled)
-                .filename(libraryDiagramFilename)
-                .execute();
-
-        GeneratorContextViewInclude.create()
-                .root(root)
-                .enabled(contextViewDiagramEnabled)
-                .filename(contextViewIncludeFilename)
-                .execute();
-
-        GeneratorContextViewDiagram.create()
-                .root(root)
-                .enabled(contextViewDiagramEnabled)
-                .filename(contextViewDiagramFilename)
-                .execute();
-
-        GeneratorContextViewCompile.create()
-                .enabled(logicalViewDiagramEnabled)
-                .source(contextViewDiagramFilename)
-                .target(contextViewCompileFilename)
-                .execute();
-
-        GeneratorLogicalViewInclude.create()
-                .root(root)
-                .enabled(logicalViewDiagramEnabled)
-                .filename(logicalViewIncludeFilename)
-                .execute();
-
-        GeneratorLogicalViewDiagram.create()
-                .root(root)
-                .enabled(logicalViewDiagramEnabled)
-                .filename(logicalViewDiagramFilename)
-                .execute();
-
-        GeneratorLogicalViewCompile.create()
-                .enabled(logicalViewDiagramEnabled)
-                .source(logicalViewDiagramFilename)
-                .target(logicalViewCompileFilename)
-                .execute();
-
-        GeneratorPhysicalDiagram.create()
-                .root(root)
-                .enabled(physicalViewDiagramEnabled)
-                .filename(physicalViewDiagramFilename)
-                .execute();
-
-        GeneratorArchdoc.create()
-                .root(root)
-                .contextViewEnabled(contextViewEnabled)
-                .logicalViewEnabled(logicViewEnabled)
-                .componentsEnabled(contextViewEnabled)
-                .vocabularyEnabled(vocabularyEnabled)
-                .enabled(archdocEnabled)
-                .filename(archdocFilename)
-                .execute();
-
-
+        if (!hasDependencies) return;
+        generatorVocabulary(root);
+        generatorComponent(root);
+        generatorLibraryDiagram(root);
+        generatorContextViewInclude(root);
+        generatorContextViewDiagram(root);
+        generatorContextViewCompile(root);
+        generatorLogicalViewInclude(root);
+        generatorLogicalViewDiagram(root);
+        generatorLogicalViewCompile(root);
+        generatorPhysicalDiagram(root);
     }
 
 }
